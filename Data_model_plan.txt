@@ -1,0 +1,35 @@
+Forum
+	has_many: posts
+	name: string [present]
+	description: text
+
+User
+	has_one: profile
+	has_many: posts, comments
+	username: string [unique, present]
+	password: string  [present]
+	email: string [present]
+
+Profile
+	belongs_to: user
+	age: integer
+	city: string
+	gender: string
+
+City
+	belongs_to: country
+	name: string [present]
+
+Country:
+	has_many: cities
+	name: string [unique, present]
+
+Post:
+	belongs_to: user
+	has_many: comments
+	title: string [present]
+	url: string [present]
+
+Comment:
+	belongs_to: post, user
+	comment_text: text [present]
